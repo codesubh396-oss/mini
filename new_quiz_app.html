@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz_app</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* font-family: poppins; */
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            /* left-right */
+            align-items: center;
+            /* top-bottom */
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+            background-color: #b0cae1;
+        }
+
+        .quizz-container {
+            width: 50%;
+            margin: 0 auto;
+            /* border: 2px solid; */
+            text-transform: capitalize;
+            background-color: aliceblue;
+            /* box-shadow: 5px 5px 5px 5px black; */
+            box-shadow: 2px 2px 10px 1px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz h1 {
+            padding: 23px;
+        }
+
+        .quiz ul {
+            list-style: none;
+            padding: 21px;
+        }
+
+        .quiz li {
+            padding: 8px;
+        }
+
+        input,
+        label {
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            padding: 20px 40px;
+        }
+
+        .submit-btn-div {
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 25px 10px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            border: none;
+            background: aquamarine;
+            color: rgb(26 24 24 / 86%);
+        }
+
+        button:hover {
+            background: rgb(94, 189, 157);
+            cursor: pointer;
+            color: black;
+        }
+
+        @media screen and (max-width : 500px) {
+            .quizz-container {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            button {
+                padding: 5px 13px 5px 13px;
+                border-radius: 20px;
+                font-size: 8px;
+                border: none;
+                background: aquamarine;
+                color: rgb(26 24 24 / 86%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quizz-container">
+        <div class="quiz">
+            <h1 class="quizz_questions">quizz_questions</h1>
+            <hr>
+            <ul>
+                <li>
+                    <input type="radio" id="a" name="answer" class="answer" value="a">
+                    <label for="a" id="Option_1">Option 1</label>
+                </li>
+                <li>
+                    <input type="radio" id="b" name="answer" class="answer" value="b">
+                    <label for="b" id="Option_2">Option 2</label>
+                </li>
+                <li>
+                    <input type="radio" id="c" name="answer" class="answer" value="c">
+                    <label for="c" id="Option_3">Option 3</label>
+                </li>
+                <li>
+                    <input type="radio" id="d" name="answer" class="answer" value="d">
+                    <label for="d" id="Option_4">Option 4</label>
+                </li>
+            </ul>
+
+            <hr>
+        </div>
+        <div class="submit-btn-div">
+            <button class="submit-btn">Next</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+            {
+                questions: "Full form of HTML language",
+                options: [
+                    "Hyper text markup language",
+                    "Hyper transfer markup language",
+                    "Hyper tech machine language",
+                    "Hosting text markup langauge"
+
+                ],
+                correct: 0,
+            },
+            {
+                questions: "what is most popular language",
+                options: [
+                    "Java",
+                    "Html",
+                    "Javascript",
+                    "Python"
+
+                ],
+                correct: 3,
+            },
+            {
+                questions: "who is the ceo of apple",
+                options: [
+                    "Sundar pichai",
+                    "Tim cook",
+                    "Elon Musk",
+                    "Mark zuckerberg"
+
+                ],
+                correct: 1,
+            },
+            {
+                questions: "Capital of india ?",
+                options: [
+                    "New Delhi",
+                    "Mumbai",
+                    "Bhopal",
+                    "Hydrabad"
+
+                ],
+                correct: 0,
+            },
+
+            {
+                questions: "who is richest person in the world?",
+                options: [
+                    "Elon Musk",
+                    "Larry Elison",
+                    "Bill Gates",
+                    "Jeff Bezos"
+
+                ],
+                correct: 1,
+            },
+
+            {
+                questions: "G.O.A.T In UFC MMA",
+                options: [
+                    "Jon Jhones",
+                    "Khabib",
+                    "Ionor",
+                    "Islam"
+
+                ],
+                correct: 0,
+            },
+
+            {
+                questions: "which is most succesful country in entreprenurship",
+                options: [
+                    "Italy",
+                    "USA",
+                    "China",
+                    "England"
+
+                ],
+                correct: 1,
+            },
+        ]
+
+        const quizdiv = document.querySelector(".quiz")
+        const inputans = document.querySelectorAll(".answer")
+        const [Option_1, Option_2, Option_3, Option_4] =
+            document.querySelectorAll("#Option_1,#Option_2,#Option_3,#Option_4")
+        const quiz_Ques = document.querySelector(".quizz_questions")
+        const subBtn = document.querySelector(".submit-btn")
+
+        let currentQuiz = 0
+        let score = 0
+
+        const quizload = () => {
+
+
+            const { questions, options } = quizData[currentQuiz]
+            quiz_Ques.innerHTML = questions
+
+            options.forEach((currOption, index) => {
+                window[`Option_${index + 1}`].innerHTML = currOption
+            });
+
+
+            // console.log(currOption);
+
+        }
+        quizload()
+
+        const nextbtn = () => {
+            let getansindex = Array.from(inputans)
+            return getansindex.findIndex((curElem) => curElem.checked)
+
+
+            // if (indexofans === -1) {
+            //     alert ("select options")
+            //     return;
+            // }
+
+        }
+
+        const blankOptBtn = () => {
+            return inputans.forEach((currOption) => { currOption.checked = false })
+        }
+        // subBtn.addEventListener(".click", ()=>{
+        //     quizload()
+
+        // })
+
+        // const  = document.querySelector(".")
+        // subBtn.addEventListener('click',nextbtn)
+        subBtn.addEventListener('click', () => {
+            let slectindex = nextbtn()
+            if (slectindex === quizData[currentQuiz].correct) {
+                score = score + 1
+            }
+            currentQuiz++
+            if (currentQuiz < quizData.length) {
+                blankOptBtn()
+                quizload()
+            } else {
+                quizdiv.innerHTML = `<div style="padding: 20px; text-align: center;">
+        <h1>Your Score: ${score}/${quizData.length}</h1>
+        <button onclick = "location.reload()">Do Again</button>
+    </div>`
+            }
+        })
+
+
+    </script>
+</body>
+
+</html>
